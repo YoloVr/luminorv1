@@ -10,6 +10,7 @@ import { EnhancedProductShowcase } from "@/components/enhanced-product-showcase"
 import { EnhancedProductCard } from "@/components/enhanced-product-card"
 import { EnhancedComparisonSlider } from "@/components/enhanced-comparison-slider"
 import { ConversationTestimonials } from "@/components/conversation-testimonials"
+import { CinematicLoader } from "@/components/cinematic-loader"
 import { imageConfig } from "@/components/image-config"
 
 // Professional Language Selector with Flags
@@ -145,11 +146,6 @@ export default function LuminoirProfessional() {
   const heroRef = useRef<HTMLDivElement>(null)
   const { t } = useTranslation()
 
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 2000)
-    return () => clearTimeout(timer)
-  }, [])
-
   const products = [
     {
       id: 1,
@@ -239,20 +235,12 @@ export default function LuminoirProfessional() {
 
   const filteredProducts = activeFilter === "all" ? products : products.filter((p) => p.type === activeFilter)
 
+  const handleLoadingComplete = () => {
+    setIsLoading(false)
+  }
+
   if (isLoading) {
-    return (
-      <div className="fixed inset-0 bg-black flex items-center justify-center z-50">
-        <div className="text-center">
-          <motion.div
-            className="w-16 h-16 border-4 border-amber-400 border-t-transparent rounded-full mb-4"
-            animate={{ rotate: 360 }}
-            transition={{ duration: 1, repeat: Number.POSITIVE_INFINITY, ease: "linear" }}
-          />
-          <h2 className="text-2xl font-bold text-white mb-2">LUMINOIR</h2>
-          <p className="text-gray-400">{t("craftingExcellence")}</p>
-        </div>
-      </div>
-    )
+    return <CinematicLoader onComplete={handleLoadingComplete} />
   }
 
   return (
